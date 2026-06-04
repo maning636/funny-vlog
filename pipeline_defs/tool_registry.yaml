@@ -1,0 +1,90 @@
+tools:
+  - name: hyperframes_compose
+    capability: video
+    status: healthy
+    quality_score: 92
+    historical_success_rate: 0.95
+    latency_p50_seconds: 45.0
+    quota_remaining: null
+    is_active: true
+
+  - name: doubao_tts
+    capability: tts
+    status: healthy
+    quality_score: 88
+    historical_success_rate: 0.92
+    latency_p50_seconds: 3.5
+    quota_remaining: 500
+    is_active: true
+
+  - name: edge_tts
+    capability: tts
+    status: healthy
+    quality_score: 75
+    historical_success_rate: 0.98
+    latency_p50_seconds: 1.2
+    quota_remaining: null
+    is_active: true
+
+  - name: minimax_image
+    capability: image
+    status: degraded
+    quality_score: 85
+    historical_success_rate: 0.88
+    latency_p50_seconds: 8.0
+    quota_remaining: 120
+    is_active: true
+
+  - name: imagefree_download
+    capability: image
+    status: healthy
+    quality_score: 70
+    historical_success_rate: 0.99
+    latency_p50_seconds: 2.0
+    quota_remaining: null
+    is_active: true
+
+  - name: minimax_speech
+    capability: tts
+    status: healthy
+    quality_score: 90
+    historical_success_rate: 0.90
+    latency_p50_seconds: 4.0
+    quota_remaining: 200
+    is_active: true
+
+  - name: ffmpeg_concat
+    capability: video
+    status: healthy
+    quality_score: 95
+    historical_success_rate: 0.99
+    latency_p50_seconds: 10.0
+    quota_remaining: null
+    is_active: true
+
+  - name: ffmpeg_filter
+    capability: video
+    status: healthy
+    quality_score: 93
+    historical_success_rate: 0.97
+    latency_p50_seconds: 12.0
+    quota_remaining: null
+    is_active: true
+
+  - name: pexels_download
+    capability: image
+    status: healthy
+    quality_score: 78
+    historical_success_rate: 0.95
+    latency_p50_seconds: 3.0
+    quota_remaining: null
+    is_active: true
+
+  - name: gsap_animation
+    capability: animation
+    status: degraded
+    quality_score: 82
+    historical_success_rate: 0.85
+    latency_p50_seconds: 20.0
+    quota_remaining: null
+    is_active: true

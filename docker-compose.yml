@@ -1,0 +1,68 @@
+version: "3.9"
+
+services:
+  api:
+    build: ./studio-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./openmontage.db
+      - REDIS_URL=redis://redis:6379
+      - SSE_HEARTBEAT_INTERVAL=30
+    volumes:
+      - ./pipeline_defs:/app/pipeline_defs:ro
+    depends_on:
+      - redis
+
+  web:
+    build: ./studio-web
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - api
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  worker:
+    build: ./studio-api
+    command: arq studio_api.worker.WorkerSettings
+    environment:
+      - DATABASE_URL=sqlite:///./openmontage.db
+      - REDIS_URL=redis://redis:6379
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 8G
+    shm_size: "2gb"
+    tmpfs:
+      - /tmp:size=4g
+    depends_on:
+      - redis
+      - api
+
+  download_worker:
+    build: ./studio-api
+    command: arq studio_api.worker.DownloadWorkerSettings
+    environment:
+      - DATABASE_URL=sqlite:///./openmontage.db
+      - REDIS_URL=redis://redis:6379
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+    depends_on:
+      - redis
+      - api
+
+volumes:
+  redis_data:

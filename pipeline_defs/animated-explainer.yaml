@@ -1,0 +1,28 @@
+name: animated-explainer
+label: "动画解说"
+description: "知识类/解说类视频的动画 Pipeline"
+stages:
+  script:
+    label: "脚本生成"
+    tools_available: ["doubao_tts", "edge_tts"]
+    checkpoint_required: true
+  storyboard:
+    label: "分镜设计"
+    tools_available: ["imagefree_download", "minimax_image"]
+    checkpoint_required: true
+  voiceover:
+    label: "配音生成"
+    tools_available: ["doubao_tts", "edge_tts", "minimax_speech"]
+    checkpoint_required: false
+  composition:
+    label: "画面合成"
+    tools_available: ["hyperframes_compose"]
+    checkpoint_required: true
+  render:
+    label: "视频渲染"
+    tools_available: ["hyperframes_compose"]
+    checkpoint_required: false
+  export:
+    label: "导出成片"
+    tools_available: ["ffmpeg_concat"]
+    checkpoint_required: false

@@ -1,0 +1,48 @@
+name: character-animation
+label: "角色动画"
+description: "角色驱动的动画视频 Pipeline"
+stages:
+  script:
+    label: "脚本生成"
+    tools_available: ["doubao_tts", "edge_tts"]
+    checkpoint_required: true
+  character_design:
+    label: "角色设计"
+    tools_available: ["minimax_image", "imagefree_download"]
+    checkpoint_required: true
+  storyboard:
+    label: "分镜设计"
+    tools_available: ["imagefree_download", "minimax_image"]
+    checkpoint_required: true
+  animation:
+    label: "动画制作"
+    tools_available: ["hyperframes_compose", "gsap_animation"]
+    checkpoint_required: true
+  voiceover:
+    label: "配音生成"
+    tools_available: ["doubao_tts", "edge_tts", "minimax_speech"]
+    checkpoint_required: false
+  lip_sync:
+    label: "口型同步"
+    tools_available: ["hyperframes_compose"]
+    checkpoint_required: false
+  composition:
+    label: "画面合成"
+    tools_available: ["hyperframes_compose"]
+    checkpoint_required: true
+  effects:
+    label: "特效添加"
+    tools_available: ["hyperframes_compose"]
+    checkpoint_required: false
+  render:
+    label: "视频渲染"
+    tools_available: ["hyperframes_compose"]
+    checkpoint_required: false
+  review:
+    label: "审阅调整"
+    tools_available: []
+    checkpoint_required: true
+  export:
+    label: "导出成片"
+    tools_available: ["ffmpeg_concat"]
+    checkpoint_required: false

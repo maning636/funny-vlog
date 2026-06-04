@@ -1,0 +1,24 @@
+name: documentary-montage
+label: "纪录片蒙太奇"
+description: "免费素材路径的纪录片风格视频 Pipeline"
+stages:
+  script:
+    label: "脚本生成"
+    tools_available: ["doubao_tts", "edge_tts"]
+    checkpoint_required: true
+  footage:
+    label: "素材收集"
+    tools_available: ["imagefree_download", "pexels_download"]
+    checkpoint_required: true
+  voiceover:
+    label: "配音生成"
+    tools_available: ["doubao_tts", "edge_tts"]
+    checkpoint_required: false
+  montage:
+    label: "蒙太奇剪辑"
+    tools_available: ["ffmpeg_concat", "ffmpeg_filter"]
+    checkpoint_required: true
+  export:
+    label: "导出成片"
+    tools_available: ["ffmpeg_concat"]
+    checkpoint_required: false
