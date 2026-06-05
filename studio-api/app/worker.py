@@ -1,9 +1,6 @@
 """
 ARQ Worker configuration for OpenMontage Studio.
 
-v0.2.0-alpha: Skeleton configuration with Redis connection.
-Actual render tasks will be implemented in Phase 4.
-
 Queues:
 - render_queue: CPU-intensive video rendering (max_jobs=2)
 - download_queue: I/O-intensive asset downloads (max_jobs=8)
@@ -13,6 +10,7 @@ import os
 from arq import create_pool
 from arq.connections import RedisSettings
 from app.core.config import get_settings
+from app.services.pipeline_runner import PipelineRunner
 
 settings = get_settings()
 
@@ -35,12 +33,21 @@ def get_redis_settings() -> RedisSettings:
 
 async def render_task(ctx, project_id: int, stage_id: str, pipeline_def: str, render_runtime: str):
     """Render task - CPU intensive. Runs in worker process."""
-    # Phase 4: integrate actual PipelineRunner
+    runner = PipelineRunner()
+    result = await runner.run_stage(
+        project_id=project_id,
+        stage_id=stage_id,
+        pipeline_def=pipeline_def,
+        render_runtime=render_runtime,
+        timeout_seconds=settings.REMOTION_TIMEOUT_SECONDS if render_runtime == "remotion" else 300,
+    )
     return {
         "project_id": project_id,
         "stage_id": stage_id,
-        "status": "completed",
-        "output_path": f"projects/{project_id}/{stage_id}_output.mp4",
+        "status": "completed" if result.get("success") else "failed",
+        "output_path": result.get("output_path"),
+        "error": result.get("error"),
+        "result": result,
     }
 
 

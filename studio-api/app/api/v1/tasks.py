@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from typing import List
 from app.core.database import get_db
 from app.services.task_service import TaskService
+from app.services.project_service import ProjectService
 from app.services.job_queue import job_queue
 from pydantic import BaseModel, Field
 from datetime import datetime
@@ -82,14 +83,21 @@ async def execute_task(task_id: int, db: AsyncSession = Depends(get_db)):
     task = await svc.get_task(task_id)
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
+
+    # Resolve pipeline_def and render_runtime from project
+    project_svc = ProjectService(db)
+    project = await project_svc.get_project(task.project_id)
+    pipeline_def = project.pipeline_def if project else "animated-explainer"
+    render_runtime = project.render_runtime if project else "hyperframes"
+
     # Update status to running
     await svc.update_status(task_id, "running")
     # Try to enqueue via ARQ; fallback to direct execution
     job_info = await job_queue.enqueue_render(
         project_id=task.project_id,
         stage_id=task.stage,
-        pipeline_def="animated-explainer",  # Will be resolved from project in Phase 4
-        render_runtime="hyperframes",
+        pipeline_def=pipeline_def,
+        render_runtime=render_runtime,
     )
     # If direct mode (no Redis), simulate progress
     if job_info.get("mode") == "direct":
