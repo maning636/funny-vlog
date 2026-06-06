@@ -10,10 +10,17 @@ class Project(Base):
     name = Column(String(255), nullable=False)
     description = Column(String(1000), nullable=True)
 
-    # v0.2.0: pipeline_type split into three fields
-    pipeline_def = Column(String(100), nullable=False, default="animated-explainer")
+    # v0.2.0: pipeline type/name (used to look up YAML defaults)
+    pipeline_type = Column(String(100), nullable=False, default="animated-explainer")
     render_runtime = Column(String(50), nullable=False, default="hyperframes")
     renderer_family = Column(String(50), nullable=False, default="motion-graphics")
+
+    # v0.2.0: full pipeline definition as JSON. When set, overrides the YAML
+    # default referenced by pipeline_type. Structure mirrors the YAML schema:
+    #   {"name": str, "label": str, "description": str,
+    #    "stages": {stage_id: {"label": str, "tools_available": [..],
+    #                            "checkpoint_required": bool, ...}}}
+    pipeline_def = Column(JSON, nullable=True, default=None)
 
     status = Column(
         String(20),
