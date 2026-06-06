@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from app.core.database import engine, Base
-from app.api.v1 import projects, tasks, tools, pipelines, sse
+from app.api.v1 import projects, tasks, tools, pipelines, sse, tokens
 
 
 @asynccontextmanager
@@ -24,6 +24,7 @@ app.include_router(projects.router, prefix="/api/v1")
 app.include_router(tasks.router, prefix="/api/v1")
 app.include_router(tools.router, prefix="/api/v1")
 app.include_router(pipelines.router, prefix="/api/v1")
+app.include_router(tokens.router, prefix="/api/v1")
 app.include_router(sse.router)
 
 
