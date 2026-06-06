@@ -22,6 +22,17 @@ class Settings(BaseSettings):
     FFMPEG_CRF: int = 23            # 18-28, lower = better quality
     FFMPEG_TIMEOUT_SECONDS: int = 300
 
+    # Storage backend: local | s3
+    STORAGE_BACKEND: str = "local"
+    STORAGE_LOCAL_PATH: str = "./uploads"
+
+    # S3 / MinIO settings
+    S3_ENDPOINT: str = ""
+    S3_BUCKET: str = ""
+    S3_ACCESS_KEY: str = ""
+    S3_SECRET_KEY: str = ""
+    S3_REGION: str = "us-east-1"
+
     class Config:
         env_file = ".env"
 
