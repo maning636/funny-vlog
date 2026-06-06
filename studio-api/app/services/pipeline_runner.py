@@ -27,8 +27,16 @@ class PipelineRunner:
     def __init__(self, project_root: Optional[Path] = None):
         self.loader = PipelineLoader()
         if project_root is None:
-            api_dir = Path(__file__).resolve().parent.parent.parent
-            project_root = api_dir.parent
+            # Use STUDIO_ROOT from settings when available; fall back to a
+            # __file__-relative guess. The settings value can be overridden
+            # via the STUDIO_ROOT env var, which is critical for the worker
+            # process when it runs from a non-standard cwd (eg. under arq).
+            configured = settings.STUDIO_ROOT
+            if configured:
+                project_root = Path(configured)
+            else:
+                api_dir = Path(__file__).resolve().parent.parent.parent
+                project_root = api_dir.parent
         self.project_root = project_root
         self.remotion_renderer = RemotionRenderer(
             remotion_root=Path(settings.REMOTION_ROOT) if settings.REMOTION_ROOT else None

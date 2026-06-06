@@ -32,11 +32,15 @@ services:
     command: redis-server --appendonly yes
 
   worker:
+    # OPTIONAL: The user's local workflow does not use Docker.
+    # Main path: `python studio-api/run_worker.py` from the repo root.
+    # This service is kept for teams that prefer containerised workers.
     build: ./studio-api
-    command: arq studio_api.worker.WorkerSettings
+    command: python run_worker.py
     environment:
       - DATABASE_URL=sqlite:///./openmontage.db
       - REDIS_URL=redis://redis:6379
+      - STUDIO_ROOT=/app
     deploy:
       resources:
         limits:
@@ -50,11 +54,13 @@ services:
       - api
 
   download_worker:
+    # OPTIONAL: see note on `worker` above.
     build: ./studio-api
-    command: arq studio_api.worker.DownloadWorkerSettings
+    command: python run_worker.py download
     environment:
       - DATABASE_URL=sqlite:///./openmontage.db
       - REDIS_URL=redis://redis:6379
+      - STUDIO_ROOT=/app
     deploy:
       resources:
         limits:
