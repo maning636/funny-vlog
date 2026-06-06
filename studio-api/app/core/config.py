@@ -8,6 +8,10 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379"
     OPENMONTAGE_ROOT: str = "."
     SSE_HEARTBEAT_INTERVAL: int = 30
+    # v0.2.0 P2-9: SSE Last-Event-ID + heartbeat tunables
+    SSE_HISTORY_SIZE: int = 100  # events kept per project for replay
+    SSE_MAX_CONNECTIONS: int = 100  # per project, hard cap
+    SSE_TIMEOUT_SECONDS: int = 0  # 0 = no idle timeout; close after N seconds of inactivity
     MASTER_KEY: str = ""
 
     # Alembic: set to "true" to skip auto-create tables (use migrations instead)
